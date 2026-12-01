@@ -110,7 +110,7 @@ for (const x of [125, 165, 205, 245]) seg(x, 80, x, 118, { r: 3, post: true });
 const slings = [];
 function sling(A, B, C, side) {
   seg(A[0], A[1], B[0], B[1], { r: 3, hide: true }); seg(B[0], B[1], C[0], C[1], { r: 3, hide: true });
-  const s = seg(A[0], A[1], C[0], C[1], { r: 3, e: .3, kick: 520, hide: true });
+  const s = seg(A[0], A[1], C[0], C[1], { r: 3, e: .3, kick: 430, hide: true });
   const sl = { A, B, C, s, flash: 0, side }; s.sling = sl; slings.push(sl);
 }
 sling([55, 465], [55, 540], [103, 577], 1); sling([315, 465], [315, 540], [267, 577], -1);
@@ -205,7 +205,7 @@ function collideBumper(b, m) {
   nx /= d; ny /= d; b.x = m.x + nx * R; b.y = m.y + ny * R;
   const vn = b.vx * nx + b.vy * ny;
   if (vn < 0) { b.vx -= vn * nx; b.vy -= vn * ny; }
-  const out = Math.max(650, Math.abs(vn) * .9);
+  const out = Math.max(540, Math.abs(vn) * .75);
   const cur = b.vx * nx + b.vy * ny;
   if (cur < out) { b.vx += (out - cur) * nx; b.vy += (out - cur) * ny; }
   if (m.cool <= 0) {
@@ -226,10 +226,10 @@ function collideFlip(b, f) {
   const cx = px + nx * rr - f.px, cy = py + ny * rr - f.py;
   const svx = -f.w * cy, svy = f.w * cx;
   const vn = (b.vx - svx) * nx + (b.vy - svy) * ny;
-  if (vn < 0) { b.vx -= 1.35 * vn * nx; b.vy -= 1.35 * vn * ny; }
+  if (vn < 0) { b.vx -= 1.45 * vn * nx; b.vy -= 1.45 * vn * ny; }
 }
 function stepFlip(f, dt) {
-  const tgt = f.pressed ? f.up : f.rest, sp = (f.pressed ? 26 : 16) * dt, prev = f.a;
+  const tgt = f.pressed ? f.up : f.rest, sp = (f.pressed ? 30 : 16) * dt, prev = f.a;
   f.a += clamp(tgt - f.a, -sp, sp); f.w = (f.a - prev) / dt;
 }
 function physStep(dt) {
